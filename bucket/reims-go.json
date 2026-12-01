@@ -1,12 +1,12 @@
 {
-    "version": "0.2.10",
+    "version": "0.2.11",
     "description": "在 x86 Windows 上运行带 GPU 图形加速的 macOS 虚拟机的桌面应用，可在界面上安装运行时、下载 macOS 镜像并管理虚拟机。",
     "homepage": "https://github.com/Nwflower/Reims-Go",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Nwflower/Reims-Go/releases/download/v0.2.10/reims-go-v0.2.10-windows-amd64.exe#/reims-go.exe",
-            "hash": "0fa6eb640db826486b15267673bc98dcdbe1f4c6454bfb60d9ba772e430e20d3"
+            "url": "https://github.com/Nwflower/Reims-Go/releases/download/v0.2.11/reims-go-v0.2.11-windows-amd64.exe#/reims-go.exe",
+            "hash": "f9eac0fda83d134c24520da13893d772f8aca5facf08e2b825aeb7917a13a366"
         }
     },
     "bin": [
