@@ -49,7 +49,7 @@ description: "向本 scoop bucket 仓库（scoop-ao）添加新应用的 manifes
    ```
    description 用中文转述（本 bucket 惯例），homepage 优先用仓库主页 GitHub URL。
 7. **编写 manifest**：`bucket/<name>.json`，`<name>` 取仓库名小写。模板见下。
-8. **校验**：JSON 语法必须合法；可用 `bin/checkver.ps1 <name>` 验证 checkver 能取到版本。
+8. **校验**：JSON 语法必须合法；`bin/checkver.ps1 <name>` 验证 checkver 能取到版本；**推送前必须跑 `pwsh -NoProfile -File bin\test.ps1`（CI 等效测试），0 失败再 push**，依赖安装与说明见下文「推送前测试与 CI」。
 9. **提交推送**（惯例提交信息：`<name>: Add version x.y.z`）：
    ```bash
    git add bucket/<name>.json
@@ -140,8 +140,32 @@ description: "向本 scoop bucket 仓库（scoop-ao）添加新应用的 manifes
 - zip/7z 内有单一顶层目录时加 `"extract_dir": "<目录名>"`；若压缩包根目录直接包含主程序则不加。
 - 参考现有样例：`bucket/benchlocal.json`（普通压缩包模式）、`bucket/ensocode.json`（NSIS 模式）。
 
+## 推送前测试与 CI
+
+CI（GitHub Actions `ci.yml`）在 push 到 main 后于 windows-latest 跑 `bin/test.ps1`：Pester 执行 Scoop 官方 bucket 测试（manifest schema、checkver、URL/风格约束等）。本地跑同一个脚本就是 CI 等效复现，**0 失败才允许 push**。
+
+依赖一次性安装（用户级，已装过则跳过）：
+
+```powershell
+Install-Module BuildHelpers -MinimumVersion 2.0.1 -Scope CurrentUser -Force
+Install-Module Pester -MinimumVersion 5.2.0 -Scope CurrentUser -Force
+```
+
+运行（仓库根目录）：
+
+```powershell
+pwsh -NoProfile -File bin\test.ps1
+```
+
+- `SCOOP_HOME` 未设置时脚本自动取 `scoop prefix scoop`，无需手动配置。
+- 无 GitHub 认证时 Actions 日志 API 返回 403（需 admin 权限）——本地跑 `bin/test.ps1` 就是替代的失败定位路径。
+- 输出中 `[-]` 行是失败用例，其后缩进的 `RuntimeException` 会直接列出违规文件名。
+
 ## 注意事项与边界
 
+- **manifest 必须以换行结尾**：用 `Set-Content -NoNewline` 写文件会丢末尾换行，触发官方风格测试 "files end with a newline" 失败、CI 挂红（2026-12-03 添加 kurocat 时实际发生）。写完 manifest 确认最后一行有换行符，并以 `bin/test.ps1` 全绿为准。
+- **换行符交给 git 管，不要手动"修复"存量文件**：仓库 `.gitattributes` 为 `* text=auto eol=crlf`（库内一律 LF，检出转 CRLF）。本地工作区看到存量文件是 LF 属于陈旧检出状态，`git add` 时自动规范化、不产生实际 diff；真正会导致 CI 失败的只有"缺末尾换行"。
+- **pwsh 反引号转义经命令工具传递会丢失**：需要 CRLF 字节时不要依赖 `` "`r`n" `` 字面量，用 `[char]13 + [char]10` 拼接；`String.Replace` 混用 char/string 参数也会报重载错误，统一 `[string][char]` 强转。
 - **hash 必须实测**：API `digest` 字段仅作参考，写入前下载文件 `sha256sum` 校验。
 - **shortcut 目标必须是包内真实存在的 exe 名**（通过 7z 列目录确认），不要凭仓库名猜测。
 - **便携版优先不是无条件使用**：若便携包缺少必要数据目录、无法正常启动，或其配置生命周期与 Scoop 版本目录不兼容，应改用安装版并说明原因。
