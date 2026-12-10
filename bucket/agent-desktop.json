@@ -1,17 +1,17 @@
 {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "面向 AI Agent 的桌面操作 CLI，通过系统可访问性树查看并操作桌面应用，支持元素快照、点击、输入、截图与窗口管理。",
     "homepage": "https://github.com/vercel-labs/agent-desktop",
     "license": "Apache-2.0",
     "notes": "这是面向 AI Agent 的命令行工具，运行 agent-desktop --help 查看命令；运行 agent-desktop skills get desktop 可获取内置使用指南。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.0/agent-desktop-v1.4.0-x86_64-pc-windows-msvc.tar.gz",
-            "hash": "d06458d3780ff3e39816940d863e3e81cb3b5150ce35d9da482b36f0f832dcad"
+            "url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-x86_64-pc-windows-msvc.tar.gz",
+            "hash": "6eedf935ad62b73bd8fe2ce029d870694455f9a0b26bc5a548d4e0eebf8a0f7d"
         },
         "arm64": {
-            "url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.0/agent-desktop-v1.4.0-aarch64-pc-windows-msvc.tar.gz",
-            "hash": "acc9a548e0363799fb23db382f8347b2bc8f7942bbd000cd97942ab724658bb7"
+            "url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-aarch64-pc-windows-msvc.tar.gz",
+            "hash": "7e8962f55c58cd52e21363bd3b45cf41073bdc53f80df59ce340a3d8c6e6c1b2"
         }
     },
     "bin": "agent-desktop.exe",
