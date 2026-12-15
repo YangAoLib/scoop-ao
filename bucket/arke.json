@@ -1,16 +1,16 @@
 {
-    "version": "0.13.0",
+    "version": "0.13.2",
     "description": "用 Rust 与 GPUI 编写的 Windows 文件资源管理器，响应迅速、界面精美，支持多标签页、全盘快速搜索与完整右键菜单。",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.13.0/arke-0.13.0.exe#/arke.exe",
-            "hash": "39a412c16d0fe7999cdc9c2e3a98c3cee52a86d0e653704bd82c7e9102ff86a9"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.13.2/arke-0.13.2.exe#/arke.exe",
+            "hash": "b502eac7cdc6e5ba76c9e73735e1626cf428c5a70b63474f16b0e678d7a21a98"
         },
         "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.13.0/arke-0.13.0-arm64.exe#/arke.exe",
-            "hash": "4884a5f0f41c04d447bbb1be2432486866511f5e9177f2a3ac4769df9bcc318e"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.13.2/arke-0.13.2-arm64.exe#/arke.exe",
+            "hash": "c1d42bdacb130c4ee1794abcd98a258e3a7d0f71eb995371cd535cb61b4a2c9e"
         }
     },
     "bin": "arke.exe",
