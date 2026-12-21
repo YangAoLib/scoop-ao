@@ -1,12 +1,12 @@
 {
-    "version": "0.3.978",
+    "version": "0.3.1030",
     "description": "基于 Rust 与自研渲染引擎的轻量代码编辑器，0.1 秒启动，10 万行代码打开仅占 52 MB 内存，支持多光标、查找替换、并排 diff、Git、终端与 Markdown 预览。",
     "homepage": "https://github.com/DEEIX-AI/Winc",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.978/Winc-0.3.978-windows-x64-portable.zip",
-            "hash": "8dc787a5f599a581afc5c66dd1f3931053f95b0d6214b74b881a0199e0e9b325"
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.1030/Winc-0.3.1030-windows-x64-portable.zip",
+            "hash": "e068811384be768674cedbb939997a7d2758143eb7b6a3b65a9dbd724b2b268d"
         }
     },
     "persist": "data",
