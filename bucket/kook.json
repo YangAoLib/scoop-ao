@@ -9,7 +9,7 @@
     },
     "description": "A useful voice communication tool.",
     "extract_to": "tmp",
-    "hash": "1e9eca4b38c46d38339d7ffff614082764d93043d3772d83a4c7be1895eb74da",
+    "hash": "39e2de310df8f0aa0bd14422082546c40032e3e65f70ae953a92c64ea3116970",
     "homepage": "https://www.kookapp.cn",
     "license": {
         "identifier": "Freeware",
@@ -35,6 +35,6 @@
             "--user-data-dir=\"$dir\\User Data\""
         ]
     ],
-    "url": "https://dorado-api.chawyehsu.deno.net/kook?scoop_no_referer=sourceforge.net&version=0.114.4.0#/dl.7z",
-    "version": "0.114.4"
+    "url": "https://dorado-api.chawyehsu.deno.net/kook?scoop_no_referer=sourceforge.net&version=0.115.0.0#/dl.7z",
+    "version": "0.115.0"
 }
